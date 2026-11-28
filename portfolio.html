@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abdullah | Website Developer</title>
+<meta name="description" content="Website developer building fast, clear, mobile-friendly websites. See my live projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F7FA; --surface:#FFFFFF; --ink:#12202E; --muted:#51606F; --line:#D9E0E8; --accent:#2F4BFF; --accent-ink:#FFFFFF; --soft:#E8ECFF;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1722; --surface:#172231; --ink:#EAF0F7; --muted:#A3B1C0; --line:#2A394B; --accent:#7C93FF; --accent-ink:#0F1722; --soft:#1E2A4A; color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1722; --surface:#172231; --ink:#EAF0F7; --muted:#A3B1C0; --line:#2A394B; --accent:#7C93FF; --accent-ink:#0F1722; --soft:#1E2A4A; color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.6}
+h1,h2,h3{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;line-height:1.1;margin:0;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.brand{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:20px;text-decoration:none}
+nav a{margin-left:18px;text-decoration:none;color:var(--muted);font-weight:500}
+nav a:hover{color:var(--ink)}
+.hero{padding:48px 0 56px}
+.hero h1{font-size:clamp(40px,9vw,76px);font-weight:800;max-width:14ch}
+.hero p{font-size:19px;color:var(--muted);max-width:46ch;margin:22px 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:14px 22px;border-radius:12px;font-weight:600;text-decoration:none;border:2px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{color:var(--ink);border-color:var(--line)}
+.btn:hover{transform:translateY(-1px)}
+section{padding:40px 0}
+section h2{font-size:clamp(28px,5vw,40px);margin-bottom:10px}
+.lead{color:var(--muted);max-width:52ch;margin:0 0 28px}
+.proj{display:grid;gap:24px;margin-bottom:36px;padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:20px}
+@media(min-width:760px){.proj{grid-template-columns:1.1fr 1fr;align-items:center;padding:26px}.proj.flip .shot{order:2}}
+.shot{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.bar{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.bar i{width:9px;height:9px;border-radius:50%;background:var(--line);display:inline-block}
+.bar span{margin-left:8px;background:var(--surface);border-radius:20px;padding:2px 12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mock{padding:26px 20px 30px}
+.mock b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:24px;line-height:1.15;letter-spacing:-.02em;margin-bottom:10px}
+.mock p{margin:0 0 16px;font-size:14px;color:var(--muted)}
+.mock .pill{display:inline-block;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;background:var(--accent);color:var(--accent-ink)}
+.mock .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.mock .chips em{font-style:normal;font-size:12px;padding:5px 10px;border-radius:999px;background:var(--soft)}
+.proj h3{font-size:28px;margin-bottom:8px}
+.proj p{margin:0 0 14px;color:var(--muted)}
+.proj ul{margin:0 0 18px;padding-left:20px}
+.proj li{margin-bottom:4px}
+.link{font-weight:600;color:var(--accent);text-decoration:none;border-bottom:2px solid currentColor}
+.svc{display:grid;gap:16px}
+@media(min-width:760px){.svc{grid-template-columns:repeat(3,1fr)}}
+.svc div{padding:20px;border:1px solid var(--line);border-radius:16px}
+.svc h3{font-size:20px;margin-bottom:6px}
+.svc p{margin:0;color:var(--muted);font-size:16px}
+.contact{background:var(--accent);color:var(--accent-ink);border-radius:24px;padding:36px 24px;margin:20px 0 40px}
+.contact h2{margin-bottom:10px}
+.contact p{margin:0 0 22px;max-width:44ch;opacity:.92}
+.contact .btn{background:var(--accent-ink);color:var(--accent);border-color:var(--accent-ink)}
+.contact .btn.ghost{background:transparent;color:var(--accent-ink);border-color:var(--accent-ink)}
+footer{padding:10px 0 40px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#top">Abdullah</a>
+    <nav><a href="#work">Work</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <h1>Websites that load fast and make sense.</h1>
+      <p>I’m a website developer. I build clear, mobile-friendly sites that people can use from the first tap. Two of my projects are live, and you can open them below.</p>
+      <div class="btns">
+        <a class="btn primary" href="#work">See live projects</a>
+        <a class="btn ghost" href="#contact">Hire me</a>
+      </div>
+    </div>
+
+    <section id="work">
+      <h2>Live projects</h2>
+      <p class="lead">Both sites are online right now. Open them on your phone and check how they feel.</p>
+
+      <article class="proj">
+        <div class="shot" aria-hidden="true">
+          <div class="bar"><i></i><i></i><i></i><span>hisabify.online</span></div>
+          <div class="mock">
+            <b>Zakat Guide &amp; Calculators 2026</b>
+            <p>Clear, sourced explanations of Zakat on gold, silver, cash, stocks and crypto.</p>
+            <span class="pill">Open Mega Calculator</span>
+          </div>
+        </div>
+        <div>
+          <h3>Hisabify</h3>
+          <p>A free Zakat website with calculators and guides for gold, silver, cash, stocks, crypto, business and farm produce.</p>
+          <ul>
+            <li>Zakat calculators and a live nisab tracker</li>
+            <li>A fatwa bank and a knowledge hub</li>
+            <li>Many pages with simple navigation</li>
+          </ul>
+          <a class="link" href="https://hisabify.online" target="_blank" rel="noopener">Visit hisabify.online</a>
+        </div>
+      </article>
+
+      <article class="proj flip">
+        <div class="shot" aria-hidden="true">
+          <div class="bar"><i></i><i></i><i></i><span>wedgli.com</span></div>
+          <div class="mock">
+            <b>Small space organizing, made simple.</b>
+            <p>Clear, honest guides on home and small-space living, with no drilling and no fluff.</p>
+            <div class="chips"><em>Home &amp; Organizing</em><em>Money &amp; Student Deals</em></div>
+          </div>
+        </div>
+        <div>
+          <h3>Wedgli</h3>
+          <p>A content website with practical organizing guides for renters, plus verified student deals.</p>
+          <ul>
+            <li>20+ guide pages sorted by category</li>
+            <li>Built-in guide search</li>
+            <li>Clean reading layout on every screen size</li>
+          </ul>
+          <a class="link" href="https://wedgli.com" target="_blank" rel="noopener">Visit wedgli.com</a>
+        </div>
+      </article>
+    </section>
+
+    <section id="services">
+      <h2>What I can build for you</h2>
+      <p class="lead">Tell me what your business needs. I’ll suggest the simplest site that does the job.</p>
+      <div class="svc">
+        <div><h3>Business and portfolio sites</h3><p>A professional home for your work, services and contact details.</p></div>
+        <div><h3>Content and guide sites</h3><p>Many pages, categories and search, ready to grow.</p></div>
+        <div><h3>Calculators and tools</h3><p>Simple tools that help visitors work something out.</p></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact">
+        <h2>Need a website?</h2>
+        <p>Send me a message with what you need and your deadline. I’ll reply with a clear plan and price.</p>
+        <div class="btns">
+          <a class="btn" href="https://wa.me/923476841038" target="_blank" rel="noopener">Message on WhatsApp</a>
+          <a class="btn ghost" href="mailto:blogenzer@gmail.com">Send an email</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>© 2026 Abdullah</footer>
+</div>
+</body>
+</html>
